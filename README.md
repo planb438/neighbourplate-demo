@@ -1,20 +1,26 @@
-# NeighbourPlate (working name): concept demo
+# NeighbourPlate (working name): clickable prototype
 
-A one-page demo of a Toronto marketplace where home bakers and small home food makers sell to neighbours. It's built to collect feedback before anything real gets built.
+A demo of a Toronto marketplace where home cooks and small food makers sell to their neighbours. It's built to show the idea and collect feedback before anything real gets built.
 
 **Live demo:** https://planb438.github.io/neighbourplate-demo/
 
 ## The idea
 - Weekly pre-order "drops", not on-demand delivery. Makers cook only what's ordered.
-- Pickup from the maker or a nearby spot, or flat-fee delivery on drop day.
-- Home kitchens sell **low-risk foods only** (breads, cookies, cakes without cream, jams, pickles, sauces), as Ontario allows after the maker tells their public health unit and gets a food handler certificate.
-- Hot meals, meat and dairy are made in an inspected partner kitchen.
-- Makers keep about 85% (example figure).
+- Pickup on drop day, or flat-fee delivery per maker.
+- Home kitchens sell **low-risk foods only** (baked goods, sweets, pickles, sauces), as Ontario allows once the maker notifies public health and has a food handler certificate.
+- Meals, meat and dairy dishes come from an inspected partner kitchen.
+- The platform keeps a commission (15% in the demo, changeable in Admin settings).
 
-## What's in the demo
-- Browse sample listings with filters, add to cart, pickup/delivery toggle (no real checkout)
-- "Sell with us" requirements and an earnings slider
-- FAQ
-- A 30-second feedback poll that shares answers through the phone's share menu
+## What you can click through
+- **Public site:** cuisines (Punjabi, Indian, Sri Lankan, Caribbean, Bakery), types, veg/halal filters, search, sorting, maker pages, dish details with allergens, cart and checkout.
+- **Buyer portal:** order history with a live status timeline, cancel, order again, saved makers.
+- **Seller portal:** dashboard and payout, accept/decline orders and mark them ready, turn dishes on/off and set quantities, add a dish (with the home-kitchen rule enforced), compliance checklist.
+- **Admin portal:** sales and commission, all orders with cancel/refund, suspend makers, approve or reject applications, flag listings that break the home-kitchen rule, settings.
 
-All cooks, dishes and prices are made up. No orders or payments are taken.
+There's no server or database. Everything is saved in the visitor's own browser, and the **Reset demo** link restores the starting data. All makers, dishes and customers are made up.
+
+## Files
+- `index.html`: page shell
+- `styles.css`: design
+- `data.js`: sample cuisines, makers, dishes, orders and applications
+- `app.js`: pages, portals and the order flow

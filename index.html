@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NeighbourPlate — homemade food from your neighbours (concept demo)</title>
+<meta name="description" content="Concept demo: a Toronto marketplace for home bakers and small home food makers. Pre-order, pick up or get it delivered.">
+<style>
+  :root{
+    --bg:#fffaf3; --ink:#2b2118; --muted:#75685c; --card:#ffffff; --line:#efe3d3;
+    --brand:#d9480f; --brand-dark:#b23a0b; --green:#2f7d4f; --soft:#fff1e4;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--brand-dark)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .demo-bar{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:8px 12px}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,250,243,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--brand)}
+  nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+  nav a:hover{color:var(--brand)}
+  .cart-btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+  @media(max-width:720px){nav .hide-sm{display:none}}
+  .hero{padding:64px 0 40px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:0 0 16px}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);margin:0 0 24px}
+  .btn{display:inline-block;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;border:2px solid var(--brand);cursor:pointer;font-size:1rem}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.ghost{background:transparent;color:var(--brand-dark);margin-left:8px}
+  .postal{display:flex;gap:8px;margin:18px 0 6px;max-width:420px}
+  .postal input{flex:1;border:2px solid var(--line);border-radius:999px;padding:12px 16px;font-size:1rem;background:#fff}
+  .small{font-size:.85rem;color:var(--muted)}
+  .hero-art{background:var(--soft);border-radius:28px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hero-art div{background:#fff;border-radius:18px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.6rem;box-shadow:0 2px 0 var(--line)}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .item .pic{background:var(--soft);height:130px;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+  .item .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .item h3{margin:0;font-size:1.08rem}
+  .item .maker{font-size:.88rem;color:var(--muted)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:.72rem;font-weight:700;border-radius:6px;padding:3px 7px;background:#eef6f1;color:var(--green)}
+  .badge.k{background:#eef1fb;color:#3b4fa0}
+  .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+  .price{font-weight:800;font-size:1.1rem}
+  .add{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+  .drop{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .drop strong{color:#ffb98a}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .panel ul{padding-left:20px;margin:10px 0}
+  .panel li{margin:6px 0}
+  .earn{background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}
+  .earn input[type=range]{width:100%}
+  .earn .big{font-size:1.6rem;font-weight:800;color:var(--brand-dark)}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700}
+  .fb{background:var(--ink);color:#fff;border-radius:24px;padding:34px}
+  .fb h2{color:#fff}
+  .q{margin:18px 0}
+  .q p{margin:0 0 8px;font-weight:600}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{background:transparent;color:#fff;border:1.5px solid #6d5f52;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .opt.on{background:#ffb98a;color:var(--ink);border-color:#ffb98a;font-weight:700}
+  .fb textarea{width:100%;min-height:80px;border-radius:12px;border:0;padding:12px;font:inherit}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;text-align:center}
+  /* cart drawer */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;z-index:50;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .drawer .lines{flex:1;overflow:auto;padding:12px 20px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .qty button{border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;cursor:pointer}
+  .drawer footer{padding:18px 20px;border-top:1px solid var(--line);text-align:left;color:var(--ink)}
+  .x{background:none;border:0;font-size:1.5rem;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none;max-width:90%}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Concept demo for feedback. No real cooks, orders or payments. Working name: NeighbourPlate.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">🍲 Neighbour<span>Plate</span></a>
+    <nav>
+      <a href="#menu" class="hide-sm">This week</a>
+      <a href="#cooks" class="hide-sm">Sell with us</a>
+      <a href="#feedback" class="hide-sm">Feedback</a>
+      <button class="cart-btn" id="cartOpen">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Homemade food from the people down the street.</h1>
+      <p class="lead">Pre-order from local home bakers and small food makers in Toronto. Pick it up nearby or get it delivered on drop day.</p>
+      <form class="postal" onsubmit="event.preventDefault();toast('Demo: showing sample makers near '+(this.pc.value||'Toronto').toUpperCase());location.hash='menu'">
+        <input name="pc" placeholder="Your postal code (e.g. M6K)" maxlength="7" aria-label="Postal code">
+        <button class="btn primary" type="submit">Find food</button>
+      </form>
+      <p class="small">Every maker is food-handler certified and registered with public health.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div>🥖</div><div>🥧</div><div>🫙</div>
+      <div>🍪</div><div>🍛</div><div>🥭</div>
+      <div>🧁</div><div>🥥</div><div>🍞</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Not on-demand. Makers cook in small batches, so you order ahead.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 style="margin:0 0 6px">Browse this week's drop</h3>Makers post what they're baking or cooking and how many they can make.</div>
+      <div class="step"><b>2</b><h3 style="margin:0 0 6px">Pre-order before Thursday</h3>Pay online. The maker only cooks what's been ordered, so nothing goes to waste.</div>
+      <div class="step"><b>3</b><h3 style="margin:0 0 6px">Pick up or delivery on Saturday</h3>Grab it from a nearby pickup spot, or add local delivery.</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="drop">
+      <div><strong>This week's drop</strong><br>Order by <b>Thursday 8 PM</b> · Pickup or delivery <b>Saturday 11 AM–3 PM</b></div>
+      <div id="countdown" class="small" style="color:#e8d9c8"></div>
+    </div>
+    <h2>What's cooking near you</h2>
+    <p class="sub">Sample listings. Names and dishes are made up for the demo.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="cooks" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Sell your food with us</h2>
+    <p class="sub">Love to bake or cook? Turn your kitchen into a small business, the legal way.</p>
+    <div class="two">
+      <div class="panel">
+        <h3 style="margin-top:0">What you need</h3>
+        <ul>
+          <li><b>Food handler certificate</b> (a one-day course).</li>
+          <li><b>Tell your local public health unit</b> you're starting a home food business. We walk you through it.</li>
+          <li><b>Check with your city</b> that a home business is allowed where you live.</li>
+          <li><b>Home kitchen = low-risk foods</b>: breads, cookies, cakes without cream fillings, jams, pickles, granola, spice mixes.</li>
+          <li><b>Hot meals, meat and dairy dishes</b> are cooked in an inspected partner kitchen, which we help you book.</li>
+        </ul>
+        <a class="btn primary" href="#" onclick="event.preventDefault();toast('Demo: the maker sign-up form would open here')">Apply to sell</a>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">What you could earn</h3>
+        <p class="small" style="margin-top:0">Example only. Makers set their own prices.</p>
+        <div class="earn">
+          <label>Items sold per weekly drop: <b id="nOut">25</b></label>
+          <input type="range" id="n" min="5" max="100" value="25">
+          <label>Average price: $<b id="pOut">12</b></label>
+          <input type="range" id="p" min="5" max="40" value="12">
+          <p style="margin:12px 0 2px">You keep <b id="keepPct">85%</b>. That's about</p>
+          <div class="big"><span id="earnOut">$1,020</span> / month</div>
+          <p class="small" style="margin:4px 0 0">Before your ingredient costs. Based on 4 drops a month.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is homemade food safe and legal?</summary><p>In Ontario, a home kitchen can sell low-risk foods once the maker has told public health and holds a food handler certificate. Public health can inspect. Anything that needs a fridge (meals, meat, dairy) is made in an inspected kitchen instead.</p></details>
+    <details><summary>How is this different from Uber Eats?</summary><p>It's for small home makers, not restaurants. Food is made in small weekly batches and ordered ahead, so it's fresher, there's less waste, and makers keep more of the money.</p></details>
+    <details><summary>Can I see allergens and ingredients?</summary><p>Yes. Every listing shows full ingredients and common allergens. Home kitchens can't promise there's no cross-contact, so it's flagged on every item.</p></details>
+    <details><summary>How does delivery work?</summary><p>Pickup is free from the maker or a nearby pickup spot. Delivery is a flat fee on drop day, done by local drivers.</p></details>
+  </div>
+</section>
+
+<section id="feedback" style="padding-top:10px">
+  <div class="wrap">
+    <div class="fb">
+      <h2>Tell us what you think (30 seconds)</h2>
+      <p style="color:#e8d9c8;margin-top:0">This is an early idea. Your answers shape what gets built.</p>
+      <div class="q" data-q="Would you order homemade food like this?"><p>1. Would you order homemade food like this?</p>
+        <div class="opts"><button class="opt">Yes, weekly</button><button class="opt">Sometimes</button><button class="opt">Probably not</button></div></div>
+      <div class="q" data-q="What would you buy most?"><p>2. What would you buy most?</p>
+        <div class="opts"><button class="opt">Baked goods</button><button class="opt">Full meals</button><button class="opt">Island / Caribbean food</button><button class="opt">Jams & sauces</button></div></div>
+      <div class="q" data-q="Pickup or delivery?"><p>3. Pickup or delivery?</p>
+        <div class="opts"><button class="opt">Pickup is fine</button><button class="opt">Delivery only</button></div></div>
+      <div class="q" data-q="Would you sell your own food here?"><p>4. Would you sell your own food here?</p>
+        <div class="opts"><button class="opt">Yes</button><button class="opt">Maybe</button><button class="opt">No</button></div></div>
+      <div class="q"><p>5. Anything else?</p><textarea id="fbText" placeholder="What would make you use it, or not?"></textarea></div>
+      <button class="btn primary" id="fbSend">Send my feedback</button>
+      <p class="small" style="color:#cbbba8">This opens your phone's share menu so you can text or message your answers to whoever sent you this link.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  NeighbourPlate (working name) · Concept demo, Toronto · Not a real service yet
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <header><b>Your order</b><button class="x" id="cartClose" aria-label="Close">×</button></header>
+  <div class="lines" id="lines"></div>
+  <footer>
+    <label class="small"><input type="radio" name="ful" value="0" checked> Pickup (free)</label><br>
+    <label class="small"><input type="radio" name="ful" value="6"> Delivery on drop day ($6)</label>
+    <p style="display:flex;justify-content:space-between;margin:12px 0 4px"><span>Subtotal</span><b id="sub">$0.00</b></p>
+    <p style="display:flex;justify-content:space-between;margin:0 0 14px"><span>Total</span><b id="tot">$0.00</b></p>
+    <button class="btn primary" style="width:100%" onclick="toast('Demo only: no order placed and nothing charged')">Pre-order</button>
+  </footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const items = [
+  {id:1, e:'🥥', n:'Coconut sweet bread', m:'Auntie Bev · Parkdale', c:'Island', p:9, b:['Home kitchen'], left:12},
+  {id:2, e:'🍛', n:'Curry chicken & rice (2 portions)', m:'Island Pot · Weston', c:'Meals', p:22, b:['Inspected kitchen'], left:8},
+  {id:3, e:'🥖', n:'Sourdough loaf', m:'Crumb & Co · Leslieville', c:'Baked', p:10, b:['Home kitchen'], left:20},
+  {id:4, e:'🫙', n:'Scotch bonnet pepper sauce', m:'Heat Wave Sauces · Scarborough', c:'Pantry', p:12, b:['Home kitchen'], left:30},
+  {id:5, e:'🍪', n:'Brown butter cookies (dozen)', m:'Little Oven · Etobicoke', c:'Baked', p:16, b:['Home kitchen'], left:15},
+  {id:6, e:'🥟', n:'Beef patties (6)', m:'Island Pot · Weston', c:'Island', p:18, b:['Inspected kitchen'], left:10},
+  {id:7, e:'🍓', n:'Strawberry jam', m:'Mapleleaf Preserves · East York', c:'Pantry', p:9, b:['Home kitchen'], left:25},
+  {id:8, e:'🥘', n:'Jollof rice tray', m:'Mama K Kitchen · North York', c:'Meals', p:35, b:['Inspected kitchen'], left:6},
+  {id:9, e:'🧁', n:'Rum cake (no cream)', m:'Auntie Bev · Parkdale', c:'Island', p:28, b:['Home kitchen'], left:7},
+];
+const cats = ['All','Baked','Island','Meals','Pantry'];
+let cat='All', cart={};
+const $=s=>document.querySelector(s), fmt=v=>'$'+v.toFixed(2);
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
+
+function renderFilters(){
+  $('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c==='Island'?'Island & Caribbean':c==='Pantry'?'Jams & sauces':c}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderFilters();renderGrid()});
+}
+function renderGrid(){
+  $('#grid').innerHTML=items.filter(i=>cat==='All'||i.c===cat).map(i=>`
+    <div class="item">
+      <div class="pic">${i.e}</div>
+      <div class="body">
+        <h3>${i.n}</h3>
+        <div class="maker">${i.m}</div>
+        <div class="badges">${i.b.map(x=>`<span class="badge ${x.startsWith('Insp')?'k':''}">${x}</span>`).join('')}<span class="badge" style="background:#fff4e5;color:#9a5b00">${i.left} left</span></div>
+        <div class="row"><span class="price">${fmt(i.p)}</span><button class="add" data-id="${i.id}">Add</button></div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;cart[id]=(cart[id]||0)+1;renderCart();toast('Added to your order')});
+}
+function renderCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0);
+  $('#cartCount').textContent=ids.reduce((s,k)=>s+cart[k],0);
+  $('#lines').innerHTML=ids.length?ids.map(k=>{const i=items.find(x=>x.id==k);return `<div class="line"><div><b>${i.n}</b><div class="small">${i.m}</div></div><div class="qty"><button data-k="${k}" data-d="-1">−</button> ${cart[k]} <button data-k="${k}" data-d="1">+</button><div><b>${fmt(i.p*cart[k])}</b></div></div></div>`}).join(''):'<p class="small">Nothing yet. Add something from this week\'s drop.</p>';
+  document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{cart[b.dataset.k]=Math.max(0,cart[b.dataset.k]+ +b.dataset.d);renderCart()});
+  const sub=ids.reduce((s,k)=>s+items.find(x=>x.id==k).p*cart[k],0);
+  const fee=ids.length?+document.querySelector('input[name=ful]:checked').value:0;
+  $('#sub').textContent=fmt(sub);$('#tot').textContent=fmt(sub+fee);
+}
+document.querySelectorAll('input[name=ful]').forEach(r=>r.onchange=renderCart);
+$('#cartOpen').onclick=()=>$('#drawer').classList.add('open');
+$('#cartClose').onclick=()=>$('#drawer').classList.remove('open');
+
+function earn(){const n=+$('#n').value,p=+$('#p').value;$('#nOut').textContent=n;$('#pOut').textContent=p;$('#earnOut').textContent='$'+Math.round(n*p*0.85*4).toLocaleString()}
+$('#n').oninput=earn;$('#p').oninput=earn;earn();
+
+function countdown(){
+  const now=new Date(), t=new Date(now); const d=(4-now.getDay()+7)%7; t.setDate(now.getDate()+d); t.setHours(20,0,0,0);
+  if(t<now) t.setDate(t.getDate()+7);
+  const h=Math.floor((t-now)/36e5); $('#countdown').textContent=`Orders close in ${Math.floor(h/24)}d ${h%24}h`;
+}
+countdown();setInterval(countdown,60000);
+
+document.querySelectorAll('.q .opt').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));b.classList.add('on')});
+$('#fbSend').onclick=async()=>{
+  let lines=['NeighbourPlate feedback:'];
+  document.querySelectorAll('.q[data-q]').forEach(q=>{const on=q.querySelector('.opt.on');lines.push('- '+q.dataset.q+' '+(on?on.textContent:'(skipped)'))});
+  const t=$('#fbText').value.trim(); if(t) lines.push('- Other: '+t);
+  const text=lines.join('\n');
+  try{ if(navigator.share){await navigator.share({text});return} }catch(e){return}
+  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it in a message to whoever sent you this link.')}catch(e){toast('Thanks! Send your answers to whoever shared this link.')}
+};
+
+renderFilters();renderGrid();renderCart();
+</script>
+</body>
+</html>
